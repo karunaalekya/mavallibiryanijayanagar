@@ -13,7 +13,7 @@ const pickup = cfg.pickup || '/contact/';
       <small class="oc-note">Opens our online pickup page</small>
       <span class="oc-btn oc-btn-gold">Order Pickup <i aria-hidden="true">→</i></span>
     </a>
-    <a href={cfg.swiggy || '#'} class="oc-card obtn-swiggy" data-evt="swiggy_click" data-soon="swiggy">
+    <a href={cfg.swiggy || '#'} target={cfg.swiggy ? '_blank' : undefined} rel={cfg.swiggy ? 'noopener' : undefined} class="oc-card obtn-swiggy" data-evt="swiggy_click" data-soon={cfg.swiggy ? undefined : 'swiggy'}>
       <span class="oc-ico"><Fragment set:html={brandIcon.swiggy} /></span>
       <h2>Order on Swiggy</h2>
       <p class="oc-sub">Fast &amp; Reliable Delivery</p>
@@ -21,7 +21,7 @@ const pickup = cfg.pickup || '/contact/';
       <small class="oc-note">Opens Swiggy in a new tab</small>
       <span class="oc-btn">Order on Swiggy <i aria-hidden="true">→</i></span>
     </a>
-    <a href={cfg.zomato || '#'} class="oc-card obtn-zomato" data-evt="zomato_click" data-soon="zomato">
+    <a href={cfg.zomato || '#'} target={cfg.zomato ? '_blank' : undefined} rel={cfg.zomato ? 'noopener' : undefined} class="oc-card obtn-zomato" data-evt="zomato_click" data-soon={cfg.zomato ? undefined : 'zomato'}>
       <span class="oc-ico"><Fragment set:html={brandIcon.zomato} /></span>
       <h2>Order on Zomato</h2>
       <p class="oc-sub">Great Food, Great Service</p>
@@ -32,6 +32,7 @@ const pickup = cfg.pickup || '/contact/';
   </div>
   <div class="oc-alt">
     <a href={waLink()} data-evt="whatsapp_click" class="oc-pill"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true" set:html={waIcon} /> WhatsApp us</a>
+    {cfg.ownly && <a href={cfg.ownly} target="_blank" rel="noopener" data-evt="ownly_click" class="oc-pill">Order on Ownly</a>}
     {callNum && <a href={telLink} data-evt="call_click" class="oc-pill">Call +91 {callNum}</a>}
   </div>
 </section>
@@ -54,4 +55,22 @@ const pickup = cfg.pickup || '/contact/';
   .oc-btn-gold{background:linear-gradient(145deg,#E8BC5A,#B8832A);color:var(--color-ink)}
   .oc-alt{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;margin-top:1.5rem}
   .oc-pill{display:inline-flex;align-items:center;gap:.5rem;min-height:48px;padding:.5rem 1.2rem;border-radius:999px;border:1.5px solid var(--color-gold);color:var(--color-gold);font-weight:700}
+  /* Short desktop windows: compact cards so buttons + WhatsApp/Call row stay on screen */
+  @media(min-width:760px) and (max-height:820px){
+    .oc-grid{gap:2rem 1rem;padding-top:1.6rem}
+    .oc-card{padding:2.5rem 1rem .9rem}
+    .oc-ico{top:-28px;width:62px;height:62px}
+    .oc-ico :global(svg){width:46px;height:46px}
+    .oc-gold svg{width:30px;height:30px}
+    .oc-tag{top:-50px;font-size:.62rem;padding:.22rem .65rem}
+    .oc-card h2{font-size:1.15rem}
+    .oc-sub{margin:.15rem 0 .5rem;padding-bottom:.5rem;font-size:.8rem}
+    .oc-card ul{margin-bottom:.5rem;gap:.2rem;font-size:.92rem}
+    .oc-note{display:none}
+    .oc-btn{min-height:42px}
+    .oc-alt{margin-top:1rem}
+    .oc-pill{min-height:42px;padding:.3rem 1rem}
+  }
+  /* Narrow tablets: avoid the 3 cards getting cramped */
+  @media(min-width:760px) and (max-width:900px){.oc-card h2{font-size:1.05rem}.oc-btn{font-size:.85rem}}
 </style>

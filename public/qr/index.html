@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mavalli Biryani Jayanagar · Order, Menu &amp; Reviews</title>
-<meta name="description" content="Wood-fire biryani since 1952. Order on WhatsApp, Swiggy, Zomato or Rapido, view the menu, pay by UPI or leave a Google review.">
+<meta name="description" content="Wood-fire biryani since 1952. Order on WhatsApp, Swiggy, Zomato or Ownly, view the menu, pay by UPI or leave a Google review.">
 <meta name="robots" content="noindex,follow">
 <meta name="theme-color" content="#2B0C05" id="tc">
 <script>try{var t=localStorage.getItem('mb_theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -459,7 +459,7 @@ html[lang="kn"] .wa b{font-size:clamp(13.5px,2.05dvh,17px)}
   <div class="dlv" id="deliv" role="group" aria-labelledby="dlh">
     <a class="dl" style="--i:0;--c:#FC8019" data-dl="swiggy" data-track="swiggy" href="#" target="_blank" rel="noopener"><span class="lg" aria-hidden="true">S</span><span><b>Swiggy</b><em data-k="dl">Delivery</em></span><svg class="l go" aria-hidden="true"><use href="#i-go"/></svg></a>
     <a class="dl" style="--i:1;--c:#E23744" data-dl="zomato" data-track="zomato" href="#" target="_blank" rel="noopener"><span class="lg" aria-hidden="true">Z</span><span><b>Zomato</b><em data-k="dl">Delivery</em></span><svg class="l go" aria-hidden="true"><use href="#i-go"/></svg></a>
-    <a class="dl" style="--i:2;--c:#F9C935;--fg:#1A1A1A" data-dl="rapido" data-track="rapido" href="#" target="_blank" rel="noopener"><span class="lg" aria-hidden="true">R</span><span><b>Rapido</b><em>Ownly</em></span><svg class="l go" aria-hidden="true"><use href="#i-go"/></svg></a>
+    <a class="dl" style="--i:2;--c:#111;--fg:#FFC800" data-dl="ownly" data-track="ownly" href="#" target="_blank" rel="noopener"><span class="lg" aria-hidden="true">O</span><span><b>Ownly</b><em data-k="dl">Delivery</em></span><svg class="l go" aria-hidden="true"><use href="#i-go"/></svg></a>
   </div>
 
   <div class="more">
@@ -499,12 +499,12 @@ var C={
   mapQuery:'Mavalli Biryani, Site No. 926/61, 28th Main, 41st Cross, 9th Block, Jayanagar, Bengaluru 560069',
   // Delivery apps: open the outlet in each app → Share → copy link. Empty string hides that button.
   delivery:{
-    swiggy:'https://www.swiggy.com/search?query=Mavalli%20Biryani%20Jayanagar',
-    zomato:'https://www.zomato.com/bangalore',
-    rapido:'https://www.rapido.bike/'
+    swiggy:'https://www.swiggy.com/menu/1489733?source=sharing',
+    zomato:'https://zomato.onelink.me/xqzv/kadgirdf',
+    ownly:'https://ownly.food/app/brand/BR527532'
   },
   // Optional official logo files from each partner's restaurant kit (e.g. 'logos/swiggy.png'). Empty = brand-colour tile.
-  deliveryLogos:{swiggy:'',zomato:'',rapido:''},
+  deliveryLogos:{swiggy:'',zomato:'',ownly:''},
   // Outlet UPI ID (counter QR / PhonePe Business / GPay Business). Empty hides "Pay Your Bill". Never guess this.
   upi:'',
   upiName:'Mavalli Biryani Jayanagar',
@@ -673,7 +673,7 @@ $('#share').addEventListener('click',function(){
 
 /* ---------- owner check: add ?admin=1 to see which config links are still missing (guests never see this) ---------- */
 if(q.get('admin')==='1'){var miss=[];if(!C.reviewUrl)miss.push('reviewUrl');if(!C.upi)miss.push('upi');if(!C.hours)miss.push('hours');if(!C.ga4)miss.push('ga4');
-  ['swiggy','zomato','rapido'].forEach(function(k){if(/search\?|\/bangalore$|rapido\.bike\/?$/.test(C.delivery[k]||''))miss.push(k+' (placeholder)')});
+  ['swiggy','zomato','ownly'].forEach(function(k){if(!C.delivery[k]||/search\?|\/bangalore$/.test(C.delivery[k]))miss.push(k)});
   setTimeout(function(){toast(miss.length?'Missing: '+miss.join(', '):'All links set ✓',6000)},900)}
 
 /* ---------- one-screen fit ---------- */

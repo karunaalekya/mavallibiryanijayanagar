@@ -15,7 +15,7 @@ const skip = new Set(['node_modules', 'dist', '.astro', 'standalone', 'source-as
 cpSync(root, out, { recursive: true, filter: (src) => !skip.has(relative(root, src).split(/[\\/]/)[0]) && !/lighthouse-.*\.html$/.test(src) });
 const f = join(out, 'src/data/outlet.config.json'); const c = JSON.parse(readFileSync(f, 'utf8'));
 Object.assign(c, {
-  name: a.name, domain: a.domain, phone: null, whatsapp: a.whatsapp, hours: null, mapsUrl: null, swiggy: null, zomato: null,
+  name: a.name, domain: a.domain, phone: null, whatsapp: a.whatsapp, hours: null, mapsUrl: null, swiggy: null, zomato: null, ownly: null,
   menuConfirmed: false, legalName: null, gstin: null, grievanceOfficer: null,
   googleRating: null, googleReviews: null, googleReviewsUrl: null, googleReviewUrl: null,
   gscVerify: null, bingVerify: null, ga4: a.ga4 ?? null,

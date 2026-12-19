@@ -2,8 +2,9 @@
 import Seal from './Seal.astro';
 import { cfg, waLink, telLink, callNum, waIcon, brandIcon, brandName } from '../lib/site';
 const wa = waLink();
-const chip = (k: string, label: string) =>
-  `<a href="${cfg[k] || '#'}" class="chip-app brand brand-${k}" data-soon="${k}" aria-label="${label} coming soon">${brandIcon[k]}<span class="wm">${brandName[k]}</span><em class="pill">soon</em></a>`;
+const chip = (k: string, label: string) => cfg[k]
+  ? `<a href="${cfg[k]}" target="_blank" rel="noopener" class="chip-app brand brand-${k}" data-evt="${k}_click" aria-label="Order on ${label}">${brandIcon[k]}<span class="wm">${brandName[k]}</span><em class="pill">order</em></a>`
+  : `<a href="#" class="chip-app brand brand-${k}" data-soon="${k}" aria-label="${label} coming soon">${brandIcon[k]}<span class="wm">${brandName[k]}</span><em class="pill">soon</em></a>`;
 ---
 <section class="hero relative isolate overflow-hidden text-ivory" aria-label="Mavalli Biryani Jayanagar">
   <div class="hero-bg" aria-hidden="true"></div>

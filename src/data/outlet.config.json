@@ -13,8 +13,9 @@
   "fssai": "21226193001815",
   "email": "mavallibiryanijayanagar999@gmail.com",
   "instagram": "https://www.instagram.com/mavallibiryani.jayanagar/",
-  "swiggy": null,
-  "zomato": null,
+  "swiggy": "https://www.swiggy.com/menu/1489733?source=sharing",
+  "zomato": "https://zomato.onelink.me/xqzv/kadgirdf",
+  "ownly": "https://ownly.food/app/brand/BR527532",
   "mapsUrl": null,
   "menuConfirmed": false,
   "nav": [
@@ -32,7 +33,7 @@
     ],
     [
       "Order Now",
-      "https://mavallibiryani.dotpe.in/order"
+      "/order/"
     ],
     [
       "Contact",
@@ -49,6 +50,5 @@
   "googleReviews": null,
   "googleReviewsUrl": null,
   "googleReviewUrl": null,
-  "pickup": "https://mavallibiryani.dotpe.in/order",
-  "orderUrl": "https://mavallibiryani.dotpe.in/order"
+  "pickup": "https://mavallibiryani.dotpe.in/store/1/takeaway"
 }

@@ -1,12 +1,13 @@
 ---
-import { waLink } from '../lib/site';
+import { cfg, waLink, brandName } from '../lib/site';
 const wa = waLink();
+const keys = ['zomato', 'swiggy', 'ownly'] as const;
 ---
-<!-- Always-visible Zomato + Swiggy dock (prominent on every page) -->
+<!-- Order dock on every page. Live link when the URL is in outlet.config.json, otherwise a "soon" button. -->
 <div class="soon-dock" aria-label="Order online">
-  <button type="button" class="brand brand-zomato" data-soon="zomato"><span class="wm">zomato</span><em>soon</em></button>
-  <button type="button" class="brand brand-swiggy" data-soon="swiggy"><span class="wm">swiggy</span><em>soon</em></button>
-  <button type="button" class="brand brand-ownly" data-soon="ownly"><span class="wm">ownly</span><em>soon</em></button>
+  {keys.map((k) => cfg[k]
+    ? <a href={cfg[k]} target="_blank" rel="noopener" class={`brand brand-${k}`} data-evt={`${k}_click`} aria-label={`Order on ${brandName[k]}`}><span class="wm">{brandName[k]}</span><em>order</em></a>
+    : <button type="button" class={`brand brand-${k}`} data-soon={k}><span class="wm">{brandName[k]}</span><em>soon</em></button>)}
 </div>
 
 <dialog id="soon" class="soon" aria-labelledby="soon-t">
@@ -21,12 +22,12 @@ const wa = waLink();
 
 <script>
   const dlg = document.getElementById('soon') as HTMLDialogElement;
-  const sel = '.brand-zomato,.brand-swiggy,.obtn-zomato,.obtn-swiggy,[data-soon],a[data-evt="zomato_click"],a[data-evt="swiggy_click"]';
+  const sel = '[data-soon]'; // only channels with no URL yet; live links are never intercepted
   document.addEventListener('click', (e) => {
     const el = (e.target as Element).closest(sel) as HTMLElement | null;
     if (!el) return;
     e.preventDefault(); e.stopPropagation();
-    const k = el.dataset.soon || (/zomato/.test(el.className + (el.getAttribute('data-evt') || '')) ? 'zomato' : 'swiggy');
+    const k = el.dataset.soon || 'swiggy';
     dlg.dataset.brand = k;
     (document.getElementById('soon-brand') as HTMLElement).textContent = k;
     (document.getElementById('soon-name') as HTMLElement).textContent = k[0].toUpperCase() + k.slice(1);
