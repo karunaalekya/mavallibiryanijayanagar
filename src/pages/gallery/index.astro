@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import menu from '../../data/menu.json';
-const dishes = menu.categories.filter((c: any) => c.id !== 'sunday-special').flatMap((c: any) => c.items.map((i: any) => ({ ...i, cat: c.name })));
+const dishes = menu.categories.filter((c: any) => c.id !== 'sunday-special').flatMap((c: any) => c.items.filter((i: any) => i.img).map((i: any) => ({ ...i, cat: c.name })));
 const ph = [['/img/hero-handi.webp','Mutton biryani in a copper handi with steam',900,534],['/img/dish-biryani-mutton.webp','Mutton biryani close up',640,483],['/img/dish-biryani-lid.webp','Biryani in a handi with brass lid',640,481],['/img/dish-green-curry.webp','Green masala curry',640,450]];
 ---
 <Base solid title="Gallery | Mavalli Biryani Jayanagar" description="Photos from the Mavalli Biryani Jayanagar kitchen and table." crumbs={[['Gallery','/gallery/']]}>
